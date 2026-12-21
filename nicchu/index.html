@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>四柱推命の日柱をしらべる｜生年月日で60タイプ｜四柱推命モナカ</title>
+<meta name="description" content="生年月日を選ぶだけで、四柱推命の日柱（生まれた日の干支）が60タイプのどれかわかります。読み方と情景つき。">
+<meta property="og:type" content="website"><meta property="og:title" content="四柱推命の日柱をしらべる｜四柱推命モナカ">
+<meta property="og:description" content="生年月日を選ぶだけで、四柱推命の日柱（生まれた日の干支）が60タイプのどれかわかります。">
+<meta property="og:url" content="https://tsukiyomi-monaka.github.io/koyomi/nicchu/"><meta property="og:image" content="https://tsukiyomi-monaka.github.io/koyomi/nicchu/card.jpg">
+<meta name="twitter:card" content="summary_large_image"><link rel="icon" href="icon.png">
+<style>
+:root{--paper:#fbf6e6;--ink:#2e2a20;--kin:#f2c230;--cha:#7a4f00;--line:#e3d6ab;--sub:#5e5440}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);line-height:1.9;
+font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:17px}
+header{background:var(--kin);padding:10px 20px;text-align:center;font-size:14px;font-weight:bold;letter-spacing:.08em}
+main{max-width:560px;margin:0 auto;padding:36px 20px 64px}
+h1{font-size:27px;line-height:1.5;margin:0 0 12px;text-wrap:balance}h2{font-size:21px;margin:36px 0 8px}p{margin:0 0 14px}
+form{margin:28px 0;padding:20px 0;border-block:1px solid var(--line)}
+.row{display:flex;gap:8px}.row label{flex:1;font-size:14px}.row label:first-child{flex:1.5}
+select,button{font:inherit;width:100%;min-height:48px;border-radius:6px}
+select{border:1px solid var(--cha);background:#fffdf5;color:var(--ink);padding:0 8px}
+button{margin-top:16px;border:0;background:var(--cha);color:#fff;cursor:pointer}
+:focus-visible{outline:3px solid var(--cha);outline-offset:2px}
+.card{background:#fffdf5;border:1px solid var(--line);border-top:6px solid var(--kin);border-radius:8px;padding:20px;margin:16px 0}
+.no{font-size:14px;color:var(--sub);margin:0}.name{font-size:40px;line-height:1.3;margin:0}.yomi{font-size:15px;margin:0 0 10px}
+.img{font-size:19px;margin:0 0 10px}.edge{border:1px solid var(--cha);border-radius:6px;padding:14px 16px;margin:20px 0}
+.small{font-size:14px;color:var(--sub)}[hidden]{display:none}a{color:var(--cha)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}
+tr.me td{background:#fbe9a8;font-weight:bold}
+</style></head><body><header>四柱推命モナカ</header><main>
+<p class="small">四柱推命・日柱（にっちゅう）</p>
+<h1>生まれた日の干支で、<br>あなたの情景をしらべる。</h1>
+<p>四柱推命では、生まれた日の干支を「日柱」と呼び、その人自身を表す柱だと考えます。干支は甲子（きのえね）から癸亥（みずのとい）まで60通り。生年月日だけで調べられます。</p>
+<form id="f"><div class="row">
+<label>年<select id="y"></select></label><label>月<select id="m"></select></label><label>日<select id="d"></select></label>
+</div><button>しらべる</button></form>
+<section id="r" aria-live="polite" hidden></section>
+<h2>60タイプ一覧</h2>
+<p class="small">上の字（干）は自然の中の「もの」、下の字（支）は季節と時刻にたとえています。</p>
+<table><thead><tr><th>番号</th><th>日柱</th><th>読み</th><th>情景</th></tr></thead><tbody id="t"></tbody></table>
+<p class="small" style="margin-top:24px">日付が変わるのは0時として数えています。夜11時台の生まれの方は、流派によって翌日の日柱になります。情景は性格を決めつけるものではありません。自分を知るヒントとして楽しんでください。入力した生年月日は、どこにも送られず、保存もされません。</p>
+</main><script>
+const T=[{"no":1,"kanshi":"甲子","yomi":"きのえね","kan":"甲","shi":"子","kan_gogyo":"木の陽","shi_gogyo":"水","image":"冬の真夜中の大きな木"},{"no":2,"kanshi":"乙丑","yomi":"きのとうし","kan":"乙","shi":"丑","kan_gogyo":"木の陰","shi_gogyo":"土","image":"冬の終わりの夜明け前の草花"},{"no":3,"kanshi":"丙寅","yomi":"ひのえとら","kan":"丙","shi":"寅","kan_gogyo":"火の陽","shi_gogyo":"木","image":"早春の夜明けの太陽"},{"no":4,"kanshi":"丁卯","yomi":"ひのとう","kan":"丁","shi":"卯","kan_gogyo":"火の陰","shi_gogyo":"木","image":"春の朝の灯火"},{"no":5,"kanshi":"戊辰","yomi":"つちのえたつ","kan":"戊","shi":"辰","kan_gogyo":"土の陽","shi_gogyo":"土","image":"晩春の朝の山"},{"no":6,"kanshi":"己巳","yomi":"つちのとみ","kan":"己","shi":"巳","kan_gogyo":"土の陰","shi_gogyo":"火","image":"初夏の昼前の畑の土"},{"no":7,"kanshi":"庚午","yomi":"かのえうま","kan":"庚","shi":"午","kan_gogyo":"金の陽","shi_gogyo":"火","image":"真夏の正午の鉄"},{"no":8,"kanshi":"辛未","yomi":"かのとひつじ","kan":"辛","shi":"未","kan_gogyo":"金の陰","shi_gogyo":"土","image":"夏の終わりの午後の宝石"},{"no":9,"kanshi":"壬申","yomi":"みずのえさる","kan":"壬","shi":"申","kan_gogyo":"水の陽","shi_gogyo":"金","image":"初秋の夕方の大河"},{"no":10,"kanshi":"癸酉","yomi":"みずのととり","kan":"癸","shi":"酉","kan_gogyo":"水の陰","shi_gogyo":"金","image":"秋の夕暮れの雨"},{"no":11,"kanshi":"甲戌","yomi":"きのえいぬ","kan":"甲","shi":"戌","kan_gogyo":"木の陽","shi_gogyo":"土","image":"晩秋の夜の大きな木"},{"no":12,"kanshi":"乙亥","yomi":"きのとい","kan":"乙","shi":"亥","kan_gogyo":"木の陰","shi_gogyo":"水","image":"初冬の夜の草花"},{"no":13,"kanshi":"丙子","yomi":"ひのえね","kan":"丙","shi":"子","kan_gogyo":"火の陽","shi_gogyo":"水","image":"冬の真夜中の太陽"},{"no":14,"kanshi":"丁丑","yomi":"ひのとうし","kan":"丁","shi":"丑","kan_gogyo":"火の陰","shi_gogyo":"土","image":"冬の終わりの夜明け前の灯火"},{"no":15,"kanshi":"戊寅","yomi":"つちのえとら","kan":"戊","shi":"寅","kan_gogyo":"土の陽","shi_gogyo":"木","image":"早春の夜明けの山"},{"no":16,"kanshi":"己卯","yomi":"つちのとう","kan":"己","shi":"卯","kan_gogyo":"土の陰","shi_gogyo":"木","image":"春の朝の畑の土"},{"no":17,"kanshi":"庚辰","yomi":"かのえたつ","kan":"庚","shi":"辰","kan_gogyo":"金の陽","shi_gogyo":"土","image":"晩春の朝の鉄"},{"no":18,"kanshi":"辛巳","yomi":"かのとみ","kan":"辛","shi":"巳","kan_gogyo":"金の陰","shi_gogyo":"火","image":"初夏の昼前の宝石"},{"no":19,"kanshi":"壬午","yomi":"みずのえうま","kan":"壬","shi":"午","kan_gogyo":"水の陽","shi_gogyo":"火","image":"真夏の正午の大河"},{"no":20,"kanshi":"癸未","yomi":"みずのとひつじ","kan":"癸","shi":"未","kan_gogyo":"水の陰","shi_gogyo":"土","image":"夏の終わりの午後の雨"},{"no":21,"kanshi":"甲申","yomi":"きのえさる","kan":"甲","shi":"申","kan_gogyo":"木の陽","shi_gogyo":"金","image":"初秋の夕方の大きな木"},{"no":22,"kanshi":"乙酉","yomi":"きのととり","kan":"乙","shi":"酉","kan_gogyo":"木の陰","shi_gogyo":"金","image":"秋の夕暮れの草花"},{"no":23,"kanshi":"丙戌","yomi":"ひのえいぬ","kan":"丙","shi":"戌","kan_gogyo":"火の陽","shi_gogyo":"土","image":"晩秋の夜の太陽"},{"no":24,"kanshi":"丁亥","yomi":"ひのとい","kan":"丁","shi":"亥","kan_gogyo":"火の陰","shi_gogyo":"水","image":"初冬の夜の灯火"},{"no":25,"kanshi":"戊子","yomi":"つちのえね","kan":"戊","shi":"子","kan_gogyo":"土の陽","shi_gogyo":"水","image":"冬の真夜中の山"},{"no":26,"kanshi":"己丑","yomi":"つちのとうし","kan":"己","shi":"丑","kan_gogyo":"土の陰","shi_gogyo":"土","image":"冬の終わりの夜明け前の畑の土"},{"no":27,"kanshi":"庚寅","yomi":"かのえとら","kan":"庚","shi":"寅","kan_gogyo":"金の陽","shi_gogyo":"木","image":"早春の夜明けの鉄"},{"no":28,"kanshi":"辛卯","yomi":"かのとう","kan":"辛","shi":"卯","kan_gogyo":"金の陰","shi_gogyo":"木","image":"春の朝の宝石"},{"no":29,"kanshi":"壬辰","yomi":"みずのえたつ","kan":"壬","shi":"辰","kan_gogyo":"水の陽","shi_gogyo":"土","image":"晩春の朝の大河"},{"no":30,"kanshi":"癸巳","yomi":"みずのとみ","kan":"癸","shi":"巳","kan_gogyo":"水の陰","shi_gogyo":"火","image":"初夏の昼前の雨"},{"no":31,"kanshi":"甲午","yomi":"きのえうま","kan":"甲","shi":"午","kan_gogyo":"木の陽","shi_gogyo":"火","image":"真夏の正午の大きな木"},{"no":32,"kanshi":"乙未","yomi":"きのとひつじ","kan":"乙","shi":"未","kan_gogyo":"木の陰","shi_gogyo":"土","image":"夏の終わりの午後の草花"},{"no":33,"kanshi":"丙申","yomi":"ひのえさる","kan":"丙","shi":"申","kan_gogyo":"火の陽","shi_gogyo":"金","image":"初秋の夕方の太陽"},{"no":34,"kanshi":"丁酉","yomi":"ひのととり","kan":"丁","shi":"酉","kan_gogyo":"火の陰","shi_gogyo":"金","image":"秋の夕暮れの灯火"},{"no":35,"kanshi":"戊戌","yomi":"つちのえいぬ","kan":"戊","shi":"戌","kan_gogyo":"土の陽","shi_gogyo":"土","image":"晩秋の夜の山"},{"no":36,"kanshi":"己亥","yomi":"つちのとい","kan":"己","shi":"亥","kan_gogyo":"土の陰","shi_gogyo":"水","image":"初冬の夜の畑の土"},{"no":37,"kanshi":"庚子","yomi":"かのえね","kan":"庚","shi":"子","kan_gogyo":"金の陽","shi_gogyo":"水","image":"冬の真夜中の鉄"},{"no":38,"kanshi":"辛丑","yomi":"かのとうし","kan":"辛","shi":"丑","kan_gogyo":"金の陰","shi_gogyo":"土","image":"冬の終わりの夜明け前の宝石"},{"no":39,"kanshi":"壬寅","yomi":"みずのえとら","kan":"壬","shi":"寅","kan_gogyo":"水の陽","shi_gogyo":"木","image":"早春の夜明けの大河"},{"no":40,"kanshi":"癸卯","yomi":"みずのとう","kan":"癸","shi":"卯","kan_gogyo":"水の陰","shi_gogyo":"木","image":"春の朝の雨"},{"no":41,"kanshi":"甲辰","yomi":"きのえたつ","kan":"甲","shi":"辰","kan_gogyo":"木の陽","shi_gogyo":"土","image":"晩春の朝の大きな木"},{"no":42,"kanshi":"乙巳","yomi":"きのとみ","kan":"乙","shi":"巳","kan_gogyo":"木の陰","shi_gogyo":"火","image":"初夏の昼前の草花"},{"no":43,"kanshi":"丙午","yomi":"ひのえうま","kan":"丙","shi":"午","kan_gogyo":"火の陽","shi_gogyo":"火","image":"真夏の正午の太陽"},{"no":44,"kanshi":"丁未","yomi":"ひのとひつじ","kan":"丁","shi":"未","kan_gogyo":"火の陰","shi_gogyo":"土","image":"夏の終わりの午後の灯火"},{"no":45,"kanshi":"戊申","yomi":"つちのえさる","kan":"戊","shi":"申","kan_gogyo":"土の陽","shi_gogyo":"金","image":"初秋の夕方の山"},{"no":46,"kanshi":"己酉","yomi":"つちのととり","kan":"己","shi":"酉","kan_gogyo":"土の陰","shi_gogyo":"金","image":"秋の夕暮れの畑の土"},{"no":47,"kanshi":"庚戌","yomi":"かのえいぬ","kan":"庚","shi":"戌","kan_gogyo":"金の陽","shi_gogyo":"土","image":"晩秋の夜の鉄"},{"no":48,"kanshi":"辛亥","yomi":"かのとい","kan":"辛","shi":"亥","kan_gogyo":"金の陰","shi_gogyo":"水","image":"初冬の夜の宝石"},{"no":49,"kanshi":"壬子","yomi":"みずのえね","kan":"壬","shi":"子","kan_gogyo":"水の陽","shi_gogyo":"水","image":"冬の真夜中の大河"},{"no":50,"kanshi":"癸丑","yomi":"みずのとうし","kan":"癸","shi":"丑","kan_gogyo":"水の陰","shi_gogyo":"土","image":"冬の終わりの夜明け前の雨"},{"no":51,"kanshi":"甲寅","yomi":"きのえとら","kan":"甲","shi":"寅","kan_gogyo":"木の陽","shi_gogyo":"木","image":"早春の夜明けの大きな木"},{"no":52,"kanshi":"乙卯","yomi":"きのとう","kan":"乙","shi":"卯","kan_gogyo":"木の陰","shi_gogyo":"木","image":"春の朝の草花"},{"no":53,"kanshi":"丙辰","yomi":"ひのえたつ","kan":"丙","shi":"辰","kan_gogyo":"火の陽","shi_gogyo":"土","image":"晩春の朝の太陽"},{"no":54,"kanshi":"丁巳","yomi":"ひのとみ","kan":"丁","shi":"巳","kan_gogyo":"火の陰","shi_gogyo":"火","image":"初夏の昼前の灯火"},{"no":55,"kanshi":"戊午","yomi":"つちのえうま","kan":"戊","shi":"午","kan_gogyo":"土の陽","shi_gogyo":"火","image":"真夏の正午の山"},{"no":56,"kanshi":"己未","yomi":"つちのとひつじ","kan":"己","shi":"未","kan_gogyo":"土の陰","shi_gogyo":"土","image":"夏の終わりの午後の畑の土"},{"no":57,"kanshi":"庚申","yomi":"かのえさる","kan":"庚","shi":"申","kan_gogyo":"金の陽","shi_gogyo":"金","image":"初秋の夕方の鉄"},{"no":58,"kanshi":"辛酉","yomi":"かのととり","kan":"辛","shi":"酉","kan_gogyo":"金の陰","shi_gogyo":"金","image":"秋の夕暮れの宝石"},{"no":59,"kanshi":"壬戌","yomi":"みずのえいぬ","kan":"壬","shi":"戌","kan_gogyo":"水の陽","shi_gogyo":"土","image":"晩秋の夜の大河"},{"no":60,"kanshi":"癸亥","yomi":"みずのとい","kan":"癸","shi":"亥","kan_gogyo":"水の陰","shi_gogyo":"水","image":"初冬の夜の雨"}];
+
+const dn=(y,m,d)=>Math.round(Date.UTC(y,m-1,d)/864e5);
+const ds=(y,m,d)=>((dn(y,m,d)+17)%60+60)%60;
+
+const $=i=>document.getElementById(i),opt=(s,a,b,v,u)=>{for(let i=a;i<=b;i++)s.add(new Option(i+u,i,i===v,i===v))};
+opt($('y'),1920,2025,1985,'年');opt($('m'),1,12,1,'月');opt($('d'),1,31,1,'日');
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;e.textContent=x;return e};
+T.forEach((x,i)=>{const tr=document.createElement('tr');tr.id='k'+i;[x.no,x.kanshi,x.yomi,x.image].forEach(v=>tr.append(el('td','',v)));$('t').append(tr)});
+function card(x){const c=el('div','card');c.append(el('p','no','60タイプの'+x.no+'番'),el('p','name',x.kanshi),el('p','yomi',x.yomi),
+ el('p','img',x.image),el('p','','上の字の「'+x.kan+'」は'+x.kan_gogyo+'、下の字の「'+x.shi+'」は'+x.shi_gogyo+'の気を持ちます。'));
+ if(x.url){const p=el('p','');const a=el('a','',x.kanshi+'の日柱の恋愛を読む');a.href=x.url;p.append(a);c.append(p)}return c}
+$('f').onsubmit=e=>{e.preventDefault();const y=+$('y').value,m=+$('m').value,d=+$('d').value,r=$('r');r.hidden=false;r.replaceChildren();
+ document.querySelectorAll('tr.me').forEach(x=>x.classList.remove('me'));
+ if(new Date(Date.UTC(y,m-1,d)).getUTCDate()!==d){r.append(el('p','','その日付は暦にありません。月と日をもう一度見てみてください。'));return}
+ const i=ds(y,m,d),j=(i+1)%60;r.append(el('h2','','あなたの日柱'),card(T[i]));$('k'+i).classList.add('me');
+ r.append(el('p','edge','夜11時から0時のあいだに生まれた方へ：流派によっては、次の'+T[j].kanshi+'（'+T[j].yomi+'）があなたの日柱になります。どちらも読んでみてください。'));
+ r.append(el('h2','','今日のひとつ'),el('p','','自分の日柱の番号を、手帳のすみにメモしておいてください。'));
+ r.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+</script></body></html>
